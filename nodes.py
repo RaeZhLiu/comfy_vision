@@ -33,7 +33,11 @@ class VolcengineSubmitTask:
             params["req_key"] = "jimeng_t2i_v40"
             
         # API details
-        host = "visual.volcengineapi.com"
+        host = params.get("host", "visual.volcengineapi.com")
+        # Remove host from params to avoid sending it in body
+        if "host" in params:
+            del params["host"]
+
         path = "/"
         method = "POST"
         query_params = {
@@ -72,6 +76,9 @@ class VolcengineQueryTask:
                 "access_key": ("STRING", {"multiline": False}),
                 "secret_key": ("STRING", {"multiline": False}),
                 "task_id": ("STRING", {"multiline": False}),
+            },
+            "optional": {
+                "host": ("STRING", {"multiline": False, "default": "visual.volcengineapi.com"}),
             }
         }
 
@@ -80,8 +87,7 @@ class VolcengineQueryTask:
     FUNCTION = "query_task"
     CATEGORY = "Volcengine/VisionAI"
 
-    def query_task(self, access_key, secret_key, task_id):
-        host = "visual.volcengineapi.com"
+    def query_task(self, access_key, secret_key, task_id, host="visual.volcengineapi.com"):
         path = "/"
         method = "GET"
         query_params = {

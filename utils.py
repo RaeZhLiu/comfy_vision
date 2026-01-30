@@ -97,3 +97,7 @@ def make_request(method, url, headers, body=None):
             return response.read().decode('utf-8')
     except urllib.error.HTTPError as e:
         return e.read().decode('utf-8')
+    except urllib.error.URLError as e:
+        return f'{{"error": "URLError", "reason": "{str(e.reason)}"}}'
+    except Exception as e:
+        return f'{{"error": "UnknownError", "reason": "{str(e)}"}}'
